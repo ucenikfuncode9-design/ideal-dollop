@@ -1,1 +1,387 @@
-Title	Assignees	Status	Linked pull requests	Sub-issues progress
+Этот HTML-код создает одностраничный сайт с зимней праздничной тематикой. Он включает в себя заголовок с новогодними украшениями, краткое описание традиций и футер. Стили встроены в файл, используется адаптивная верстка и праздничное оформление.
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодние украшения · волшебство в деталях</title>
+    <style>
+        /* ===== БАЗОВЫЕ СБРОСЫ И ШРИФТЫ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #0b1a2a 0%, #1a2f3f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #e9f1f7;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* снежинки-декор (лёгкий фоновый акцент) */
+        body::before {
+            content: "❄️ ❄️ ❄️";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            opacity: 0.15;
+            white-space: nowrap;
+            transform: rotate(-5deg);
+            pointer-events: none;
+            letter-spacing: 12px;
+        }
+
+        body::after {
+            content: "✨ 🎄 ✨";
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.15;
+            pointer-events: none;
+            transform: rotate(5deg);
+            letter-spacing: 10px;
+        }
+
+        /* ===== ГЛАВНАЯ КАРТОЧКА-КОНТЕЙНЕР ===== */
+        .card {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+            box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 0, 0.1) inset;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.005);
+        }
+
+        /* ===== ЗАГОЛОВОК (шапка) ===== */
+        .header {
+            padding: 2.8rem 2rem 1.8rem;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 220, 120, 0.1), transparent 70%);
+            border-bottom: 2px dashed rgba(255, 215, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: clamp(2.2rem, 7vw, 3.8rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f9e7b3, #ffd966, #f6c445, #f9e7b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem 1rem;
+        }
+
+        .header h1 span {
+            font-size: 2.8rem;
+            filter: drop-shadow(0 0 8px gold);
+        }
+
+        .header .subhead {
+            font-size: 1.1rem;
+            color: #c0d9e8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+            background: rgba(0, 0, 0, 0.25);
+            display: inline-block;
+            padding: 0.4rem 1.8rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 200, 0.2);
+        }
+
+        /* ===== ОПИСАНИЕ (основной контент) ===== */
+        .description {
+            padding: 2.5rem 2.5rem 2.8rem;
+            background: rgba(10, 20, 30, 0.5);
+            backdrop-filter: blur(4px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .description p {
+            font-size: 1.18rem;
+            margin-bottom: 1.5rem;
+            color: #d9e9f5;
+            text-align: justify;
+            text-justify: inter-word;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .description p:first-of-type::first-letter {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #ffd966;
+            float: left;
+            line-height: 0.9;
+            margin-right: 0.6rem;
+            text-shadow: 0 0 12px #f0b31c;
+            font-family: 'Times New Roman', serif;
+        }
+
+        /* декоративные иконки-украшения в описании */
+        .ornament-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem 2.5rem;
+            margin-top: 2.2rem;
+            padding-top: 0.8rem;
+        }
+
+        .ornament-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #ffe7a3;
+            text-shadow: 0 2px 5px black;
+            transition: transform 0.2s;
+        }
+
+        .ornament-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .ornament-item .emoji-big {
+            font-size: 2.4rem;
+            filter: drop-shadow(0 0 10px rgba(255, 230, 120, 0.8));
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            padding: 1.8rem 2rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px);
+            font-size: 1rem;
+            color: #b8d0e0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem 1.8rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.25);
+            letter-spacing: 0.4px;
+        }
+
+        .footer .footer-symbols {
+            font-size: 1.5rem;
+            filter: drop-shadow(0 0 5px gold);
+            word-spacing: 6px;
+        }
+
+        .footer .copyright {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .footer .copyright strong {
+            color: #ffdb7c;
+            font-weight: 600;
+        }
+
+        /* декоративная снежная линия */
+        .footer .snow-divider {
+            display: inline-block;
+            margin: 0 0.2rem;
+            opacity: 0.6;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 550px) {
+            .card {
+                border-radius: 2rem;
+            }
+
+            .header {
+                padding: 2rem 1rem 1.5rem;
+            }
+
+            .header h1 {
+                font-size: 2.2rem;
+                gap: 0.2rem;
+            }
+
+            .header h1 span {
+                font-size: 2rem;
+            }
+
+            .header .subhead {
+                font-size: 0.85rem;
+                padding: 0.3rem 1rem;
+                letter-spacing: 1px;
+            }
+
+            .description {
+                padding: 1.8rem 1.2rem;
+            }
+
+            .description p {
+                font-size: 1rem;
+                text-align: left;
+            }
+
+            .description p:first-of-type::first-letter {
+                font-size: 2.6rem;
+            }
+
+            .ornament-list {
+                gap: 1.2rem;
+            }
+
+            .ornament-item {
+                font-size: 0.95rem;
+            }
+
+            .ornament-item .emoji-big {
+                font-size: 1.9rem;
+            }
+
+            .footer {
+                padding: 1.4rem 1rem;
+                font-size: 0.9rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .footer .footer-symbols {
+                font-size: 1.3rem;
+            }
+
+            body::before,
+            body::after {
+                font-size: 1.2rem;
+                opacity: 0.1;
+            }
+        }
+
+        /* украшательство: гирлянда из звёздочек в хедере */
+        .header::before {
+            content: "★ ★ ★ ★ ★ ★";
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: #ffc857;
+            opacity: 0.5;
+            letter-spacing: 6px;
+            white-space: nowrap;
+            text-shadow: 0 0 6px gold;
+        }
+
+        /* лёгкое мерцание (анимация для настроения) */
+        @keyframes softGlow {
+            0% { text-shadow: 0 0 10px rgba(255, 220, 100, 0.5); }
+            50% { text-shadow: 0 0 22px rgba(255, 230, 140, 0.9); }
+            100% { text-shadow: 0 0 10px rgba(255, 220, 100, 0.5); }
+        }
+
+        .header h1 {
+            animation: softGlow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Основная карточка сайта -->
+    <div class="card">
+        <!-- ЗАГОЛОВОК -->
+        <header class="header">
+            <h1>
+                <span>🎄</span> Новогодние украшения <span>🔔</span>
+            </h1>
+            <div class="subhead">волшебство в каждой детали</div>
+        </header>
+
+        <!-- ОПИСАНИЕ -->
+        <section class="description">
+            <p>
+                Новогодние украшения — это не просто атрибут праздника, а настоящий язык волшебства. 
+                Стеклянные шары, мерцающие гирлянды, пушистые еловые ветви и ручные снежинки создают 
+                неповторимую атмосферу, в которой оживают детские мечты и семейные традиции. 
+                Каждый элемент хранит тепло воспоминаний и обещание чуда.
+            </p>
+            <p>
+                От классических красных бантов до современных эко-игрушек из дерева — украшения 
+                объединяют поколения. В этом году особенно ценятся персонализированные игрушки 
+                с именами и датами, а также тёплые оттенки: золото, шампань и изумруд. 
+                Позвольте себе окунуться в сказку, создавая новогодний интерьер с любовью.
+            </p>
+
+            <!-- декоративные элементы, подчёркивающие тему украшений -->
+            <div class="ornament-list">
+                <div class="ornament-item">
+                    <span class="emoji-big">🎄</span>
+                    <span>Ёлочные шары</span>
+                </div>
+                <div class="ornament-item">
+                    <span class="emoji-big">✨</span>
+                    <span>Гирлянды</span>
+                </div>
+                <div class="ornament-item">
+                    <span class="emoji-big">❄️</span>
+                    <span>Снежинки</span>
+                </div>
+                <div class="ornament-item">
+                    <span class="emoji-big">🎀</span>
+                    <span>Банты и ленты</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФУТЕР -->
+        <footer class="footer">
+            <span class="footer-symbols">✧ ❄️ ✧ 🎄 ✧ ❄️ ✧</span>
+            <span class="copyright">
+                <strong>Новогодняя мастерская</strong> · уют и праздник с 2010 года
+            </span>
+            <span class="snow-divider">⛄</span>
+            <span class="copyright">© 2025 Все права защищены</span>
+        </footer>
+    </div>
+</body>
+</html>
+```
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
